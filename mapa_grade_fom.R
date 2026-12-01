@@ -111,3 +111,7 @@ ggplot() +
 
 ggsave(filename = "mapa_grade_AMF.png",
        height = 10, width = 12)
+
+ggsave(filename = "figuras/Figure 2.tif",
+       height = 10, width = 12,
+       dpi = 350)
