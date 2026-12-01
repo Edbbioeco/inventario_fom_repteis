@@ -109,8 +109,7 @@ ggplot() +
         legend.text = element_text(size = 20, color = "black"),
         legend.title = element_text(size = 20, color = "black"),
         legend.position = "bottom",
-        panel.border = element_rect(color = "black", linewidth = 1)) +
-  ggview::canvas(height = 10, width = 12)
+        panel.border = element_rect(color = "black", linewidth = 1))
 
 ggsave(filename = "riqueza_fom.png",
        height = 10, width = 12)
@@ -309,6 +308,7 @@ mapas_dis <- purrr::map(
               aes(color = .data[[indice]],
                   fill = .data[[indice]])) +
       scale_color_viridis_c(na.value = "#440154FF",
+                            limits = c(0, 1),
                             guide = guide_colourbar(
                               title = paste0(indice, 
                                              " mean dissimilarity"),
@@ -320,6 +320,7 @@ mapas_dis <- purrr::map(
                               ticks.colour = "black"
                             )) +
       scale_fill_viridis_c(na.value = "#440154FF",
+                           limits = c(0, 1),
                            guide = guide_colourbar(
                              title = paste0(indice, 
                                             " mean dissimilarity"),
