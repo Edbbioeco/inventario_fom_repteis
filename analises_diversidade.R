@@ -196,7 +196,7 @@ tabela_riqueza <- modelo_riqueza |>
                                        round(2) |> 
                                        as.character())) |> 
   tidyr::unite(sep = " ± ",
-               col = "β ± SE",
+               col = "β1 ± SE",
                2:3) |> 
   flextable::flextable() |> 
   flextable::align(align = "center", part = "all") |> 
