@@ -118,8 +118,7 @@ cowplot::ggdraw(mapa_principal) +
                      x = 0.565,
                      y = 0.2,
                      height = 0.45,
-                     width = 0.45) +
-  ggview::canvas(height = 10, width = 12)
+                     width = 0.45)
 
 ggsave(filename = "mapa_AMF.png",
        height = 10, width = 12)
