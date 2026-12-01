@@ -122,3 +122,7 @@ cowplot::ggdraw(mapa_principal) +
 
 ggsave(filename = "mapa_AMF.png",
        height = 10, width = 12)
+
+ggsave(filename = "figuras/Figure 1.tif",
+       height = 10, width = 12,
+       dpi = 350)
