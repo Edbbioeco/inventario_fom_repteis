@@ -109,8 +109,7 @@ ggplot() +
   theme(axis.text = element_text(color = "black", size = 20),
         legend.text = element_text(color = "black", size = 20),
         legend.position = "bottom",
-        panel.border = element_rect(color = "black", linewidth = 2)) +
-  ggview::canvas(height = 10, width = 12)
+        panel.border = element_rect(color = "black", linewidth = 2))
 
 ggsave(filename = "mapa_grade_AMF.png",
        height = 10, width = 12)
