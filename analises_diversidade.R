@@ -413,6 +413,8 @@ moran_dis_flex
 
 moran_dis_flex |> flextable::save_as_docx(path = "i_moran_indices.docx")
 
+moran_dis_flex |> flextable::save_as_docx(path = "tabelas/Table 2.docx")
+
 ## Modelo de Erro Espacial ----
 
 ### Adicionar coluna de dissimilaridades ----
