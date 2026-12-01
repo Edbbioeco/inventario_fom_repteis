@@ -6,8 +6,6 @@ library(tidyverse)
 
 library(sf)
 
-library(ggview)
-
 # Shapefile dos Estados do Brasil ----
 
 ## Importar ----
