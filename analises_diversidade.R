@@ -114,6 +114,10 @@ ggplot() +
 ggsave(filename = "riqueza_fom.png",
        height = 10, width = 12)
 
+ggsave(filename = "figuras/Figure 3.tif",
+       height = 10, width = 12,
+       dpi = 350)
+
 ## Calcular teste I de Moran para agrupamento espacial ----
 
 ### Calcular janela ----
