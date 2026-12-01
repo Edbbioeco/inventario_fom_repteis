@@ -224,6 +224,10 @@ tabela_riqueza <- modelo_riqueza |>
 tabela_riqueza
 
 tabela_riqueza |> flextable::save_as_docx(path = "tabela_sts_riqueza.docx")
+
+dir.create("tabelas")
+
+tabela_riqueza |> flextable::save_as_docx(path = "tabelas/Table 1.docx")
   
 # Dissimilaridade das comunidades ----
 
