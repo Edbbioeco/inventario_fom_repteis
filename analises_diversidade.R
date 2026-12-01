@@ -360,6 +360,10 @@ mapas_dis
 ggsave(filename = "dissimilaridade_fom.png",
        height = 10, width = 20)
 
+ggsave(filename = "figuras/Figura 4.tif",
+       height = 10, width = 20,
+       dpi = 350)
+
 ## Teste I de Moran ----
 
 ### Calcular I de Moran para cada índice ----
