@@ -360,7 +360,7 @@ mapas_dis
 ggsave(filename = "dissimilaridade_fom.png",
        height = 10, width = 20)
 
-ggsave(filename = "figuras/Figura 4.tif",
+ggsave(filename = "figuras/Figure 4.tif",
        height = 10, width = 20,
        dpi = 350)
 
