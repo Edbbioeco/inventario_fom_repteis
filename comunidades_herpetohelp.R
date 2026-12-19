@@ -288,3 +288,8 @@ herpetohelp_coords <- herpetohelp_sf_fom |>
   dplyr::distinct(Species, x, y, .keep_all = TRUE)
 
 herpetohelp_coords
+
+## Exportar ----
+
+herpetohelp_coords |> 
+  writexl::write_xlsx("herpetohelp_coords.xlsx")
