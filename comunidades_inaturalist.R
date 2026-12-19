@@ -267,3 +267,23 @@ inaturalist_registros |>
 ## Exportando ----
 
 inaturalist_registros |> writexl::write_xlsx("registros_inaturalist.xlsx")
+
+# Registros com coordenadas ----
+
+## Extrair coordenadas ----
+
+inaturalist_coords <- inaturalist_sf_fom |> 
+  dplyr::select(Family = taxon_family_name,
+                Species = scientific_name) |> 
+  dplyr::mutate(x = geometry |> 
+                  sf::st_coordinates() |> 
+                  as.data.frame() |> 
+                  dplyr::pull("X"),
+                y = geometry |> 
+                  sf::st_coordinates() |> 
+                  as.data.frame() |> 
+                  dplyr::pull("Y")) |> 
+  sf::st_drop_geometry() |> 
+  dplyr::distinct(Species, x, y, .keep_all = TRUE)
+
+inaturalist_coords
