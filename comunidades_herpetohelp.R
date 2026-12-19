@@ -268,3 +268,23 @@ herpetohelp_registros |>
 ## Exportando ----
 
 herpetohelp_registros |> writexl::write_xlsx("registros_herpetohelp.xlsx")
+
+# Registros com coordenadas ----
+
+## Extrair coordenadas ----
+
+herpetohelp_coords <- herpetohelp_sf_fom |> 
+  dplyr::select(Family = Família,
+                Species = Espécie) |> 
+  dplyr::mutate(x = geometry |> 
+                  sf::st_coordinates() |> 
+                  as.data.frame() |> 
+                  dplyr::pull("X"),
+                y = geometry |> 
+                  sf::st_coordinates() |> 
+                  as.data.frame() |> 
+                  dplyr::pull("Y")) |> 
+  sf::st_drop_geometry() |> 
+  dplyr::distinct(Species, x, y, .keep_all = TRUE)
+
+herpetohelp_coords
