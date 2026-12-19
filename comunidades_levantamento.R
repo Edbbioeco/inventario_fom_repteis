@@ -70,6 +70,7 @@ coord_sf <- coord |>
                 Latitude = Latitude |> 
                   parzer::parse_lat()) |> 
   dplyr::select(Local, dplyr::contains("tude")) |> 
+  dplyr::filter(dplyr::if_all(dplyr::contains("tude"), ~!is.na(.x))) |> 
   sf::st_as_sf(coords = c("Longitude", "Latitude"),
                crs = grade |> sf::st_crs())
 
