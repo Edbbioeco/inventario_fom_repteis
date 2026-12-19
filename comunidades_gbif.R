@@ -269,7 +269,8 @@ gbif_coords <- gbif_sf_fom |>
                   sf::st_coordinates() |> 
                   as.data.frame() |> 
                   dplyr::pull("Y")) |> 
-  sf::st_drop_geometry()
+  sf::st_drop_geometry() |> 
+  dplyr::distinct(Species, x, y, .keep_all = TRUE)
 
 gbif_coords
 
