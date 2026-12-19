@@ -287,3 +287,8 @@ inaturalist_coords <- inaturalist_sf_fom |>
   dplyr::distinct(Species, x, y, .keep_all = TRUE)
 
 inaturalist_coords
+
+## Exportar ----
+
+inaturalist_coords |> 
+  writexl::write_xlsx("inaturalist_coords.xlsx")
