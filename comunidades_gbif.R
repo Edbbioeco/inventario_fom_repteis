@@ -272,3 +272,8 @@ gbif_coords <- gbif_sf_fom |>
   sf::st_drop_geometry()
 
 gbif_coords
+
+## Exportar ----
+
+gbif_coords |> 
+  writexl::write_xlsx("gbif_coords.xlsx")
