@@ -53,3 +53,9 @@ coords <- purrr::map_dfr(
 coords
 
 coords |> dplyr::glimpse()
+
+# Shapefile das Florestas Ombrófilas Mistas ----
+
+## Importar ----
+
+fom <- sf::st_read("grade_fom.shp")
