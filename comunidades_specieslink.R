@@ -268,3 +268,22 @@ specieslink_registros |>
 
 specieslink_registros |> writexl::write_xlsx("registros_specieslink.xlsx")
 
+# Registros com coordenadas ----
+
+## Extrair coordenadas ----
+
+specieslink_coords <- specieslink_sf_fom |> 
+  dplyr::select(Family = family,
+                Species = scientificname) |> 
+  dplyr::mutate(x = geometry |> 
+                  sf::st_coordinates() |> 
+                  as.data.frame() |> 
+                  dplyr::pull("X"),
+                y = geometry |> 
+                  sf::st_coordinates() |> 
+                  as.data.frame() |> 
+                  dplyr::pull("Y")) |> 
+  sf::st_drop_geometry() |> 
+  dplyr::distinct(Species, x, y, .keep_all = TRUE)
+
+specieslink_coords
