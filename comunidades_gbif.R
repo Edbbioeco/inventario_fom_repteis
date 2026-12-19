@@ -258,8 +258,7 @@ gbif_registros |> writexl::write_xlsx("registros_gbif.xlsx")
 ## Extrait coordenadas ----
 
 gbif_coords <- gbif_sf_fom |> 
-  dplyr::select(Order = order,
-                Family = family,
+  dplyr::select(Family = family,
                 Species = species) |> 
   dplyr::mutate(x = geometry |> 
                   sf::st_coordinates() |> 
