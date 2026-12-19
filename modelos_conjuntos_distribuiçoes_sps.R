@@ -59,3 +59,10 @@ coords |> dplyr::glimpse()
 ## Importar ----
 
 fom <- sf::st_read("grade_fom.shp")
+
+## Visualizar ----
+
+fom
+
+ggplot() + 
+  geom_sf(data = fom, color = "black", linewidth = 1)
