@@ -104,3 +104,19 @@ bioclim <- geodata::worldclim_country(country = "BRA",
                 terra::vect()) |> 
   terra::crop(fom_dis |> 
                 terra::vect())
+
+## Visualizar ----
+
+bioclim
+
+purrr::map(
+  bioclim |> names(),
+  \(var){
+    
+    ggplot() + 
+      tidyterra::geom_spatraster(data = bioclim[[var]]) + 
+      scale_fill_viridis_c(na.value = "transparent")
+    
+    },
+  .progress = TRUE) |> 
+  purrr::set_names( bioclim |> names())
