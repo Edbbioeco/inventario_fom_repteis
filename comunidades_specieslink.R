@@ -287,3 +287,8 @@ specieslink_coords <- specieslink_sf_fom |>
   dplyr::distinct(Species, x, y, .keep_all = TRUE)
 
 specieslink_coords
+
+## Exportar ----
+
+specieslink_coords |> 
+  writexl::write_xlsx("specieslink_coords.xlsx")
