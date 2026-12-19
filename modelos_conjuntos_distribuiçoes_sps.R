@@ -66,3 +66,14 @@ fom
 
 ggplot() + 
   geom_sf(data = fom, color = "black", linewidth = 1)
+
+## Dissolver shapefile ----
+
+fom_dis <- fom |> 
+  dplyr::summarise(do.union = FALSE) |> 
+  sf::st_union()
+
+fom_dis
+
+ggplot() + 
+  geom_sf(data = fom_dis, color = "black", linewidth = 1)
