@@ -493,3 +493,8 @@ levantamento_coords <- sps_trat |>
   dplyr::distinct(Species, x, y, .keep_all = TRUE)
 
 levantamento_coords
+
+## Exportar ----
+
+levantamento_coords |> 
+  writexl::write_xlsx("levantamento_coords.xlsx")
