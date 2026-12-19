@@ -298,3 +298,23 @@ sibbr_registros |>
 ## Exportando ----
 
 sibbr_registros |> writexl::write_xlsx("registros_sibbr.xlsx")
+
+# Registros com coordenadas ----
+
+## Extrair coordenadas ----
+
+sibbr_coords <- sibbr_sf_fom |> 
+  dplyr::select(Family = family,
+                Species = species) |> 
+  dplyr::mutate(x = geometry |> 
+                  sf::st_coordinates() |> 
+                  as.data.frame() |> 
+                  dplyr::pull("X"),
+                y = geometry |> 
+                  sf::st_coordinates() |> 
+                  as.data.frame() |> 
+                  dplyr::pull("Y")) |> 
+  sf::st_drop_geometry() |> 
+  dplyr::distinct(Species, x, y, .keep_all = TRUE)
+
+sibbr_coords
