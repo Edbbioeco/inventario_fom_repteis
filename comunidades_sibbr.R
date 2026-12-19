@@ -318,3 +318,8 @@ sibbr_coords <- sibbr_sf_fom |>
   dplyr::distinct(Species, x, y, .keep_all = TRUE)
 
 sibbr_coords
+
+## Exportar ----
+
+sibbr_coords |> 
+  writexl::write_xlsx("sibbr_coords.xlsx")
