@@ -91,3 +91,16 @@ estados
 ggplot() + 
   geom_sf(data = estados, color = "black", linewidth = 1) + 
   geom_sf(data = fom_dis, color = "forestgreen", fill = "transparent", linewidth = 1)
+
+# Variáveis Bioclimáticas ----
+
+## Baixar ----
+
+bioclim <- geodata::worldclim_country(country = "BRA",
+                                      var = "bio",
+                                      res = 0.5,
+                                      path = getwd()) |> 
+  terra::mask(fom_dis |> 
+                terra::vect()) |> 
+  terra::crop(fom_dis |> 
+                terra::vect())
