@@ -120,3 +120,14 @@ purrr::map(
     },
   .progress = TRUE) |> 
   purrr::set_names( bioclim |> names())
+
+# Altitude ----
+
+## Baixar ----
+
+alt <- geodata::elevation_30s(country = "BRA",
+                              path = getwd()) |> 
+  terra::mask(fom_dis |> 
+                terra::vect()) |> 
+  terra::crop(fom_dis |> 
+                terra::vect())
