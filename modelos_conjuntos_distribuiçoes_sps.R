@@ -70,8 +70,8 @@ ggplot() +
 ## Dissolver shapefile ----
 
 fom_dis <- fom |> 
-  dplyr::summarise(do.union = FALSE) |> 
-  sf::st_union()
+  dplyr::summarise(do.union = FALSE) |>
+  dplyr::summarise(geometry = geometry |> sf::st_union())
 
 fom_dis
 
