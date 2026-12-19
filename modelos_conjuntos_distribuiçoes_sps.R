@@ -77,3 +77,9 @@ fom_dis
 
 ggplot() + 
   geom_sf(data = fom_dis, color = "black", linewidth = 1)
+
+# Shapefile dos estados do Brasil ----
+
+## Importar ----
+
+estados <- geobr::read_state(year = 2025)
