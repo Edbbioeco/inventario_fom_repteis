@@ -83,3 +83,11 @@ ggplot() +
 ## Importar ----
 
 estados <- geobr::read_state(year = 2025)
+
+## Visualizar ----
+
+estados
+
+ggplot() + 
+  geom_sf(data = estados, color = "black", linewidth = 1) + 
+  geom_sf(data = fom_dis, color = "forestgreen", fill = "transparent", linewidth = 1)
