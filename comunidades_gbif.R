@@ -252,3 +252,23 @@ gbif_registros |>
 ## Exportando ----
 
 gbif_registros |> writexl::write_xlsx("registros_gbif.xlsx")
+
+# Registros com coordenadas ----
+
+## Extrait coordenadas ----
+
+gbif_coords <- gbif_sf_fom |> 
+  dplyr::select(Order = order,
+                Family = family,
+                Species = species) |> 
+  dplyr::mutate(x = geometry |> 
+                  sf::st_coordinates() |> 
+                  as.data.frame() |> 
+                  dplyr::pull("X"),
+                y = geometry |> 
+                  sf::st_coordinates() |> 
+                  as.data.frame() |> 
+                  dplyr::pull("Y")) |> 
+  sf::st_drop_geometry()
+
+gbif_coords
