@@ -131,3 +131,11 @@ alt <- geodata::elevation_30s(country = "BRA",
                 terra::vect()) |> 
   terra::crop(fom_dis |> 
                 terra::vect())
+
+## Visualizar ----
+
+alt
+
+ggplot() + 
+  tidyterra::geom_spatraster(data = alt) + 
+  scale_fill_viridis_c(na.value = "transparent")
