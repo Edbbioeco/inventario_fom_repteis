@@ -139,3 +139,9 @@ alt
 ggplot() + 
   tidyterra::geom_spatraster(data = alt) + 
   scale_fill_viridis_c(na.value = "transparent")
+
+# Uso e coibertura do solo ----
+
+## Autenticar Google Earth Enfinee ----
+
+rgee::ee_Authenticate("edsonbbiologia@gmail.com")
