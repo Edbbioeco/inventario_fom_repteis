@@ -214,10 +214,37 @@ catalogo
 
 ## Baixar Evalscript ----
 
-evalscript_ndvi <- rsi::spectral_indices() |>
-  dplyr::filter(short_name == "NDVI") |>
-  CDSE::MakeEvalScript(constellation = "sentinel-2") |>
-  paste(collapse = "\n")
+evalscript_ndvi <- '
+//VERSION=3
+function setup() {
+  return {
+    input: [{
+      bands: ["B04", "B08", "dataMask"]
+    }],
+    output: [
+      { id: "default", bands: ["index"], sampleType: "FLOAT32" },
+      { id: "dataMask", bands: 1 }
+    ],
+    mosaicking: "ORBIT"
+  };
+}
+
+function evaluatePixel(samples) {
+  for (let i = 0; i < samples.length; i++) {
+    if (samples[i].dataMask === 1) {
+      let ndx = (samples[i].B08 - samples[i].B04) / (samples[i].B08 + samples[i].B04);
+      return {
+        default: [ndx],
+        dataMask: [1]
+      };
+    }
+  }
+  return {
+    default: [NaN],
+    dataMask: [0]
+  };
+}
+'
 
 evalscript_ndvi
 
