@@ -193,6 +193,13 @@ ggplot() +
 
 # NDVI ----
 
+## Autenticar cliente ----
+
+cliente <- CDSE::GetOAuthClient(id = Sys.getenv("CDSE_ID"),
+                                secret = Sys.getenv("CDSE_SECRET"))
+
+cliente
+
 ## Baixar Evalscript ----
 
 evalscript_ndvi <- rsi::spectral_indices() |>
