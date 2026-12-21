@@ -182,3 +182,11 @@ download.file(url, arquivo, mode = "wb", quiet = TRUE)
 uso_cobertura <- terra::rast(arquivo) |>
   terra::mask(fom_dis) |>
   terra::toMemory()
+
+## Visualizar ----
+
+uso_cobertura
+
+ggplot() + 
+  tidyterra::geom_spatraster(data = uso_cobertura) + 
+    scale_fill_viridis_c(na.value = "transparent")
