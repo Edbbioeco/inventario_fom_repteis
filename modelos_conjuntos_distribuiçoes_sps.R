@@ -200,6 +200,18 @@ cliente <- CDSE::GetOAuthClient(id = Sys.getenv("CDSE_ID"),
 
 cliente
 
+## Pesquisar catálogo ----
+
+catalogo <- CDSE::SearchCatalog(aoi = fom_dis,
+                                from = "2013-01-01",
+                                to = "2026-12-01",
+                                collection = "sentinel-2-l2a",
+                                with_geometry = FALSE,
+                                filter = "eo:cloud_cover < 5",
+                                client = cliente)
+
+catalogo
+
 ## Baixar Evalscript ----
 
 evalscript_ndvi <- rsi::spectral_indices() |>
