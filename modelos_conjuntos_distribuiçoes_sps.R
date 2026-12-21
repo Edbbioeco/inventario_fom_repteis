@@ -242,3 +242,14 @@ ndvi <-  CDSE::GetImage(bbox = fom_dis |> sf::st_bbox(),
                         mask = TRUE,
                         buffer = 100,
                         client = cliente)
+
+## Visualizar raster ----
+
+ndvi
+
+ggplot() + 
+  tidyterra::geom_spatraster(data = ndvi) + 
+  geom_sf(data = fom_dis, color = "red", fill = "transparent") + 
+  tidyterra::scale_fill_hypso_c(palette = "colombia_hypso",
+                                na.value = "transparent",
+                                direction = -1)
