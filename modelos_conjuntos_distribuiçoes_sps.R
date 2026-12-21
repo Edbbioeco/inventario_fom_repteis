@@ -149,3 +149,12 @@ rgee::ee_Authenticate("edsonbbiologia@gmail.com")
 ## Iniciar Google Earth Enginee ----
 
 rgee::ee_Initialize(user = "edsonbbiologia@gmail.com")
+
+## Extrair geometrias ----
+
+geometria <- fom_dis |> 
+  sf::st_as_sf() |> 
+  rgee::sf_as_ee() |> 
+  (\(x) x$geometry()$bounds())()
+
+geometria
