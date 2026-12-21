@@ -207,7 +207,7 @@ catalogo <- CDSE::SearchCatalog(aoi = fom_dis,
                                 to = "2026-12-01",
                                 collection = "sentinel-2-l2a",
                                 with_geometry = FALSE,
-                                filter = "eo:cloud_cover < 5",
+                                filter = "eo:cloud_cover < 1",
                                 client = cliente)
 
 catalogo
