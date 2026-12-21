@@ -220,3 +220,12 @@ evalscript_ndvi <- rsi::spectral_indices() |>
   paste(collapse = "\n")
 
 evalscript_ndvi
+
+## Selecionar data ----
+
+data <- catalogo |> 
+  dplyr::arrange(tileCloudCover, acquisitionDate |> dplyr::desc()) |> 
+  dplyr::slice_head(n = 2) |> 
+  dplyr::pull(acquisitionDate)
+
+data
