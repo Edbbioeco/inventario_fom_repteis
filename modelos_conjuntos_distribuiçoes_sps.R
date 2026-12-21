@@ -190,3 +190,14 @@ uso_cobertura
 ggplot() + 
   tidyterra::geom_spatraster(data = uso_cobertura) + 
     scale_fill_viridis_c(na.value = "transparent")
+
+# NDVI ----
+
+## Baixar Evalscript ----
+
+evalscript_ndvi <- rsi::spectral_indices() |>
+  dplyr::filter(short_name == "NDVI") |>
+  CDSE::MakeEvalScript(constellation = "sentinel-2") |>
+  paste(collapse = "\n")
+
+evalscript_ndvi
