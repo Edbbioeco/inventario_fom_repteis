@@ -158,3 +158,27 @@ geometria <- fom_dis |>
   (\(x) x$geometry()$bounds())()
 
 geometria
+
+## Baixar dados de uso e cobertura do solo ----
+
+url <- ee$ImageCollection("projects/mapbiomas-public/assets/brazil/lulc/v1")$
+  filter(ee$Filter$eq("collection_id", 11))$
+  filter(ee$Filter$eq("year", 2025))$
+  first()$
+  select("classification")$
+  getDownloadURL(
+    list(
+      region = geometria,
+      scale = 1000,
+      crs = "EPSG:4326",
+      format = "GEO_TIFF"
+    )
+  )
+
+arquivo <- tempfile(fileext = ".tif")
+
+download.file(url, arquivo, mode = "wb", quiet = TRUE)
+
+uso_cobertura <- terra::rast(arquivo) |>
+  terra::mask(fom_dis) |>
+  terra::toMemory()
