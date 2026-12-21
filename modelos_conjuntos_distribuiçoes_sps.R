@@ -229,3 +229,16 @@ data <- catalogo |>
   dplyr::pull(acquisitionDate)
 
 data
+
+## Baixar raster ----
+
+ndvi <-  CDSE::GetImage(bbox = fom_dis |> sf::st_bbox(),
+                        time_range = data,
+                        script = evalscript_ndvi,
+                        collection = "sentinel-2-l2a",
+                        format = "image/tiff",
+                        mosaicking_order = "leastRecent",
+                        resolution = 1000,
+                        mask = TRUE,
+                        buffer = 100,
+                        client = cliente)
