@@ -145,3 +145,7 @@ ggplot() +
 ## Autenticar Google Earth Enfinee ----
 
 rgee::ee_Authenticate("edsonbbiologia@gmail.com")
+
+## Iniciar Google Earth Enginee ----
+
+rgee::ee_Initialize(user = "edsonbbiologia@gmail.com")
