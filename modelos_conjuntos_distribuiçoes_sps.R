@@ -419,3 +419,12 @@ coords_filtrado <- purrr::imap_dfr(
   .progress = TRUE)
 
 coords_filtrado
+
+## Contagem de registros por espécie ----
+
+coords_filtrado |> 
+  sf::st_drop_geometry() |> 
+  dplyr::summarise(Contagem = dplyr::n(),
+                   .by = Species) |> 
+  dplyr::arrange(Contagem) |> 
+  as.data.frame()
