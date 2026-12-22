@@ -352,3 +352,11 @@ purrr::map(
     },
   .progress = TRUE) |> 
   purrr::set_names(predi |> names())
+
+# Selecionar os preditores por espécie ----
+
+## Checar qual distância mínima usar ----
+
+alcance <- predi |> blockCV::cv_spatial_autocor(num_sample = 10000, plot = TRUE)
+
+alcance
