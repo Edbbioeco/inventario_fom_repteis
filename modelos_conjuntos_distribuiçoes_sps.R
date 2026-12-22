@@ -324,3 +324,15 @@ predi <- raster_res |>
 predi
 
 predi |> terra::names()
+
+## Alterar ome dos rasters ----
+
+names(predi) <- c(paste0("bio0", 1:9),
+                  paste0("bio1", 0:9),
+                  "aliude",
+                  "uso_cobertura",
+                  "ndvi")
+
+predi
+
+predi |> terra::names()
