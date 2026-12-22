@@ -318,7 +318,9 @@ raster_res
 
 ## Unir ----
 
-predi <- c(bioclim,
-           alt,
-           uso_cobertura,
-           ndvi_crop)
+predi <- raster_res |> 
+  terra::rast()
+
+predi
+
+predi |> terra::names()
