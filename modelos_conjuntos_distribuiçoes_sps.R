@@ -474,3 +474,60 @@ protocolo <- coords_filtrado |>
     ))
 
 protocolo
+
+## Multicolinearidade ----
+
+### Criar gráficos ----
+
+graficos_mnulticolinearidade <- purrr::map(
+  coords_filtrado_sps$Species |> unique(),
+  \(sps){
+    
+    valores <- predi |> 
+      terra::extract(coords_filtrado_sps |> 
+                       dplyr::filter(Species %in% sps))
+    
+    matriz <- valores |> 
+      dplyr::select(-1) |> 
+      cor(method = "spearman") |> 
+      as.matrix()
+    
+    matriz[upper.tri(matriz)] <- NA
+    
+    matriz |> 
+      reshape2::melt() |> 
+      tidyr::drop_na() |> 
+      dplyr::filter(Var1 != Var2) |> 
+      ggplot(aes(Var1, Var2, fill = value)) + 
+      geom_tile(color = "black", linewidth = 1) + 
+      geom_text(data = . %>%
+                  dplyr::filter(abs(value) >= 0.7),
+                aes(Var1, Var2, label = value |> round(2))) + 
+      coord_equal() + 
+      scale_fill_gradientn(colours = c(viridis::viridis(n = 10) |> 
+                                         rev(),
+                                       viridis::viridis(n = 10)),
+                           limits = c(-1, 1),
+                           guide = guide_colourbar(title = "Spearman's Correlation Index",
+                                                   title.hjust = 0.5,
+                                                   title.position = "top",
+                                                   barheight = 2.5,
+                                                   barwidth = 35,
+                                                   frame.colour = "black",
+                                                   ticks.colour = "black")) + 
+      labs(x = NULL,
+           y = NULL,
+           title = sps) + 
+      theme_classic() + 
+      theme(axis.text = element_text(color = "black", size = 20),
+            axis.text.x = element_text(color = "black", size = 20, angle = 90, hjust = 1),
+            plot.title = element_text(color = "black", size = 35, face = "italic"),
+            legend.text = element_text(color = "black", size = 20),
+            legend.title = element_text(color = "black", size = 20),
+            legend.position = "bottom")
+    
+    },
+  .progress = TRUE) |> 
+  purrr::set_names(coords_filtrado_sps$Species |> unique())
+
+graficos_mnulticolinearidade
