@@ -443,3 +443,19 @@ coords_filtrado <- purrr::map_dfr(
   .progress = TRUE)
 
 coords_filtrado
+
+## Excluir as espécies com n < 5 ----
+
+sps_manter <- coords_filtrado |> 
+  sf::st_drop_geometry() |> 
+  dplyr::summarise(Contagem = dplyr::n(),
+                   .by = Species) |> 
+  dplyr::filter(Contagem >= 5) |> 
+  dplyr::pull(Species)
+
+sps_manter
+
+coords_filtrado_sps <- coords_filtrado |> 
+  dplyr::filter(Species %in% sps_manter)
+
+coords_filtrado_sps
