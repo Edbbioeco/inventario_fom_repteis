@@ -389,3 +389,17 @@ ranges <- purrr::map(
   purrr::set_names(coords$Species |> unique())
 
 ranges
+
+## Extrair distâncias ----
+
+distancias_sps <- purrr::map(
+  ranges |> 
+    purrr::compact(),
+  \(alcance){
+    
+    alcance$range
+    
+    },
+  .progress = TRUE)
+
+distancias_sps
