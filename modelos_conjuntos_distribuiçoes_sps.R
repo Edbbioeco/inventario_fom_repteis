@@ -393,14 +393,15 @@ ranges
 ## Extrair distâncias ----
 
 distancias_sps <- purrr::map(
-  ranges |> 
-    purrr::compact(),
+  ranges,
   \(alcance){
     
     alcance$range
     
     },
-  .progress = TRUE)
+  .progress = TRUE) |> 
+  purrr::modify_if(is.null, 
+                   \(x){ 0 })
 
 distancias_sps
 
