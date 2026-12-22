@@ -298,6 +298,24 @@ ggplot() +
 
 # Unir os rasters ----
 
+## Alterar extensões ----
+
+raster_res <- purrr::map(
+  list(bioclim,
+       alt,
+       uso_cobertura,
+       ndvi_crop),
+  \(raster){
+    
+    raster |> 
+      terra::resample(bioclim,
+                      method = "bilinear")
+    
+    },
+  .progress = TRUE)
+
+raster_res
+
 ## Unir ----
 
 predi <- c(bioclim,
