@@ -336,3 +336,19 @@ names(predi) <- c(paste0("bio0", 1:9),
 predi
 
 predi |> terra::names()
+
+## Visualizar ----
+
+purrr::map(
+  predi |> names(),
+  \(camada){
+    
+    ggplot() + 
+      tidyterra::geom_spatraster(data = predi[[camada]]) + 
+      facet_wrap(~lyr) + 
+      scale_fill_viridis_c(na.value = "transparent") + 
+      theme(strip.text = element_text(color = "black", size = 35))
+    
+    },
+  .progress = TRUE) |> 
+  purrr::set_names(predi |> names())
