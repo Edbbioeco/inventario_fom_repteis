@@ -280,3 +280,18 @@ ggplot() +
   tidyterra::scale_fill_hypso_c(palette = "colombia_hypso",
                                 na.value = "transparent",
                                 direction = -1)
+
+## Recortar NDVI ----
+
+ndvi_crop <- ndvi |> 
+  terra::mask(fom_dis) |>
+  terra::crop(fom_dis)
+
+ndvi_crop
+
+ggplot() + 
+  tidyterra::geom_spatraster(data = ndvi_crop) + 
+  geom_sf(data = fom_dis, color = "red", fill = "transparent") + 
+  tidyterra::scale_fill_hypso_c(palette = "colombia_hypso",
+                                na.value = "transparent",
+                                direction = -1)
