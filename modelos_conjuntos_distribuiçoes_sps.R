@@ -365,6 +365,27 @@ coords_sf
 
 ## Checar qual distância mínima usar ----
 
-alcance <- predi |> blockCV::cv_spatial_autocor(num_sample = 10000, plot = TRUE)
+ranges <- purrr::map(
+  coords$Species |> unique(),
+  \(sps){
+    
+    tryCatch({
+      
+      blockCV::cv_spatial_autocor(r = predi |> 
+                                  terra::crop(coords_sf |> 
+                                                dplyr::filter(Species == sps) |> 
+                                                terra::ext()),
+                                num_sample = 1000, plot = TRUE)
+      
+      },
+      error = \(e){
+        
+        NULL
+        
+        })
+    
+    },
+  .progress = TRUE) |> 
+  purrr::set_names(coords$Species |> unique())
 
-alcance
+ranges
