@@ -459,3 +459,18 @@ coords_filtrado_sps <- coords_filtrado |>
   dplyr::filter(Species %in% sps_manter)
 
 coords_filtrado_sps
+
+## Classificar protocolo ----
+
+protocolo <- coords_filtrado |> 
+  sf::st_drop_geometry() |> 
+  dplyr::summarise(Contagem = dplyr::n(),
+                   .by = Species) |> 
+  dplyr::mutate(protocolo = dplyr::case_when(
+    
+    Contagem < 10 ~ "loo",
+    .default = "padrão"
+    
+    ))
+
+protocolo
