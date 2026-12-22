@@ -407,13 +407,15 @@ distancias_sps
 
 ## Filtrar pontos ----
 
-purrr::imap(
+coords_filtrado <- purrr::imap_dfr(
   distancias_sps,
   \(distancia, sps){
     
-    coords_sf |> 
-      dplyr::filter(Species == sps &
-                      lengths(sf::st_is_within_distance(geometry, dist = distancia)) == 1) 
+    pontos <- coords_sf |> 
+      dplyr::filter(Species == sps) |> 
+      dplyr::filter(lengths(sf::st_is_within_distance(geometry, dist = distancia)) == 1) 
     
     },
   .progress = TRUE)
+
+coords_filtrado
