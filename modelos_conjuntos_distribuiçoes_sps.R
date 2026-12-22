@@ -403,3 +403,16 @@ distancias_sps <- purrr::map(
   .progress = TRUE)
 
 distancias_sps
+
+## Filtrar pontos ----
+
+purrr::imap(
+  distancias_sps,
+  \(distancia, sps){
+    
+    coords_sf |> 
+      dplyr::filter(Species == sps &
+                      lengths(sf::st_is_within_distance(geometry, dist = distancia)) == 1) 
+    
+    },
+  .progress = TRUE)
