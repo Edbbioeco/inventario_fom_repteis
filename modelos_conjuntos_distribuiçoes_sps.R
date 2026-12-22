@@ -428,3 +428,18 @@ coords_filtrado |>
                    .by = Species) |> 
   dplyr::arrange(Contagem) |> 
   as.data.frame()
+
+## Filtrar para a distância de 1km ----
+
+coords_filtrado <- purrr::map_dfr(
+  distancias_sps |> names(),
+  \(sps){
+    
+    pontos <- coords_sf |> 
+      dplyr::filter(Species == sps) |> 
+      dplyr::filter(lengths(sf::st_is_within_distance(geometry, dist = 1000)) == 1) 
+    
+  },
+  .progress = TRUE)
+
+coords_filtrado
