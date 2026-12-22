@@ -355,6 +355,14 @@ purrr::map(
 
 # Selecionar os preditores por espécie ----
 
+## Transformar os registros em shapefile ----
+
+coords_sf <- coords |> 
+  sf::st_as_sf(coords = 3:4,
+               crs = predi |> sf::st_crs())
+
+coords_sf 
+
 ## Checar qual distância mínima usar ----
 
 alcance <- predi |> blockCV::cv_spatial_autocor(num_sample = 10000, plot = TRUE)
