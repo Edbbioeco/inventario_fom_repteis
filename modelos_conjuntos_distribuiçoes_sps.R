@@ -295,3 +295,12 @@ ggplot() +
   tidyterra::scale_fill_hypso_c(palette = "colombia_hypso",
                                 na.value = "transparent",
                                 direction = -1)
+
+# Unir os rasters ----
+
+## Unir ----
+
+predi <- c(bioclim,
+           alt,
+           uso_cobertura,
+           ndvi_crop)
