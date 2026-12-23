@@ -485,7 +485,8 @@ graficos_mnulticolinearidade <- purrr::map(
     
     valores <- predi |> 
       terra::extract(coords_filtrado_sps |> 
-                       dplyr::filter(Species %in% sps))
+                       dplyr::filter(Species %in% sps)) |> 
+      tidyr::drop_na()
     
     matriz <- valores |> 
       dplyr::select(-1) |> 
