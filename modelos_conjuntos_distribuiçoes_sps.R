@@ -329,7 +329,7 @@ predi |> terra::names()
 
 names(predi) <- c(paste0("bio0", 1:9),
                   paste0("bio1", 0:9),
-                  "aliude",
+                  "altitude",
                   "uso_cobertura",
                   "ndvi")
 
