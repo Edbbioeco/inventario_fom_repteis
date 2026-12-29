@@ -38,7 +38,7 @@ coords |> dplyr::glimpse()
 
 ## Importar ----
 
-fom <- sf::st_read("fom.shp")
+fom <- sf::st_read("grade_fom.shp")
 
 ## visualizar ----
 
