@@ -78,7 +78,11 @@ coords_filtrado <- purrr::map_dfr(
     
     pontos <- coords_sf |> 
       dplyr::filter(Species == sps) |> 
-      dplyr::filter(lengths(sf::st_is_within_distance(geometry, dist = 1000)) == 1) 
+      dplyr::filter(
+        sf::st_is_within_distance(geometry, dist = 1000) |> 
+          purrr::map_int(min) == dplyr::row_number()
+      ) |> 
+      dplyr::ungroup()
     
   },
   .progress = TRUE)
