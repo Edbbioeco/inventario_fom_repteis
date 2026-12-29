@@ -27,3 +27,9 @@ coords <- purrr::map_dfr(
     
   },
   .progress = TRUE)
+
+## Visualizar ----
+
+coords
+
+coords |> dplyr::glimpse()
