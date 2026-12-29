@@ -9,3 +9,21 @@ library(sf)
 library(terra)
 
 library(tidyterra)
+
+# Dados de ocorrência ----
+
+## Importar ----
+
+coords <- purrr::map_dfr(
+  c("gbif", 
+    "specieslink", 
+    "sibbr", 
+    "levantamento",
+    "inaturalist",
+    "herpetohelp"),
+  \(registro){
+    
+    readxl::read_xlsx(paste0(registro, "_coords.xlsx"))
+    
+  },
+  .progress = TRUE)
