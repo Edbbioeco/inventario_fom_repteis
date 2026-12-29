@@ -39,3 +39,10 @@ coords |> dplyr::glimpse()
 ## Importar ----
 
 fom <- sf::st_read("fom.shp")
+
+## visualizar ----
+
+fom
+
+ggplot() + 
+  geom_sf(data = fom, color = "black")
