@@ -92,3 +92,7 @@ species_poucos_pontos <- coords_filtrado |>
   dplyr::pull(Species)
 
 species_poucos_pontos
+
+## Desligar esfericidade ----
+
+sf::sf_use_s2(FALSE)
