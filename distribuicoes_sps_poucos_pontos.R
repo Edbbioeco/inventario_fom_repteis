@@ -81,3 +81,14 @@ coords_filtrado <- coords_sf |>
   dplyr::ungroup()
 
 coords_filtrado
+
+## Listar espécies com menos de 5 indivíduos ----
+
+species_poucos_pontos <- coords_filtrado |> 
+  sf::st_drop_geometry() |> 
+  dplyr::summarise(quantidade = dplyr::n(),
+                   .by = Species) |> 
+  dplyr::filter(quantidade < 5) |> 
+  dplyr::pull(Species)
+
+species_poucos_pontos
