@@ -96,3 +96,23 @@ species_poucos_pontos
 ## Desligar esfericidade ----
 
 sf::sf_use_s2(FALSE)
+
+## Filtrar espécies da FOM ----
+
+dist_fom <- distribuicoes |>
+  dplyr::filter(presence == 1) |>
+  sf::st_crop(fom |>
+                sf::st_geometry() |>
+                sf::st_make_valid() |>
+                sf::st_simplify(dTolerance = 0.01,
+                                preserveTopology = TRUE)) |>
+  sf::st_make_valid() |>
+  sf::st_filter(fom |>
+                  sf::st_geometry() |>
+                  sf::st_make_valid() |>
+                  sf::st_simplify(dTolerance = 0.01,
+                                  preserveTopology = TRUE)) |> 
+  dplyr::group_by(sci_name) |>
+  dplyr::summarise()
+
+dist_fom
