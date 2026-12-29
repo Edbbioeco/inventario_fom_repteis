@@ -69,3 +69,18 @@ coords_sf
 
 ggplot() + 
   geom_sf(data = coords_sf, color = "black")
+
+## Filtrar pontos ----
+
+coords_filtrado <- purrr::map_dfr(
+  coords_sf$Species |> unique(),
+  \(sps){
+    
+    pontos <- coords_sf |> 
+      dplyr::filter(Species == sps) |> 
+      dplyr::filter(lengths(sf::st_is_within_distance(geometry, dist = 1000)) == 1) 
+    
+  },
+  .progress = TRUE)
+
+coords_filtrado
