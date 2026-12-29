@@ -56,3 +56,16 @@ distribuicoes <- sf::st_read("distribuicoes.gpkg")
 ## Visualizar ----
 
 distribuicoes
+
+# Recortar as distribuições ----
+
+## Transformar pontos em shapefile ----
+
+coords_sf <- coords |> 
+  sf::st_as_sf(coords = c(3:4),
+               crs = fom |> sf::st_crs())
+
+coords_sf
+
+ggplot() + 
+  geom_sf(data = coords_sf, color = "black")
