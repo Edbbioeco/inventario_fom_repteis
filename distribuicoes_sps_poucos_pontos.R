@@ -33,3 +33,9 @@ coords <- purrr::map_dfr(
 coords
 
 coords |> dplyr::glimpse()
+
+# Shapefile das Floresttas Ombrófilas Mistas ----
+
+## Importar ----
+
+fom <- sf::st_read("fom.shp")
