@@ -46,3 +46,9 @@ fom
 
 ggplot() + 
   geom_sf(data = fom, color = "black")
+
+# Shapefile de dsitribuições dos répteis neotropicais ----
+
+## Importar ----
+
+distribuicoes <- sf::st_read("distribuicoes.gpkg")
