@@ -72,19 +72,12 @@ ggplot() +
 
 ## Filtrar pontos ----
 
-coords_filtrado <- purrr::map_dfr(
-  coords_sf$Species |> unique(),
-  \(sps){
-    
-    pontos <- coords_sf |> 
-      dplyr::filter(Species == sps) |> 
-      dplyr::filter(
-        sf::st_is_within_distance(geometry, dist = 1000) |> 
-          purrr::map_int(min) == dplyr::row_number()
-      ) |> 
-      dplyr::ungroup()
-    
-  },
-  .progress = TRUE)
+coords_filtrado <- coords_sf |> 
+  dplyr::group_by(Species) |> 
+  dplyr::filter(
+    sf::st_is_within_distance(geometry, dist = 1000) |> 
+      purrr::map_int(min) == dplyr::row_number()
+  ) |> 
+  dplyr::ungroup()
 
 coords_filtrado
