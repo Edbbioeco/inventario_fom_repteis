@@ -142,10 +142,6 @@ ggplot() +
 
 # Uso e coibertura do solo ----
 
-## Autenticar Google Earth Enfinee ----
-
-rgee::ee_Authenticate("edsonbbiologia@gmail.com")
-
 ## Iniciar Google Earth Enginee ----
 
 rgee::ee_Initialize(user = "edsonbbiologia@gmail.com")
@@ -431,16 +427,13 @@ coords_filtrado |>
 
 ## Filtrar para a distância de 1km ----
 
-coords_filtrado <- purrr::map_dfr(
-  distancias_sps |> names(),
-  \(sps){
-    
-    pontos <- coords_sf |> 
-      dplyr::filter(Species == sps) |> 
-      dplyr::filter(lengths(sf::st_is_within_distance(geometry, dist = 1000)) == 1) 
-    
-  },
-  .progress = TRUE)
+coords_filtrado <- coords_sf |> 
+  dplyr::group_by(Species) |> 
+  dplyr::filter(
+    sf::st_is_within_distance(geometry, dist = 1000) |> 
+      purrr::map_int(min) == dplyr::row_number()
+  ) |> 
+  dplyr::ungroup()
 
 coords_filtrado
 
