@@ -130,3 +130,8 @@ purrr::map(
     },
   .progress = "Criando gráficos das espécies") |> 
   purrr::set_names(dist_sps_fom$sci_name |> unique())
+
+## Exportar shapefile ----
+
+dist_sps_fom |> 
+  sf::st_write("dist_sps_poucos_pontos.gpkg")
