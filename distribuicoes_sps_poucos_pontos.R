@@ -115,3 +115,18 @@ dist_sps_fom <- dist_fom |>
   dplyr::filter(sci_name %in% species_poucos_pontos)
 
 dist_sps_fom
+
+purrr::map(
+  dist_sps_fom$sci_name |> unique(),
+  \(sps){
+    
+    ggplot() + 
+      geom_sf(data = dist_sps_fom |> 
+                dplyr::filter(sci_name == sps),
+              color = "red", fill = "red") +
+      geom_sf(data = fom, color = "black", fill = "transparent") + 
+      labs(title = sps)
+    
+    },
+  .progress = "Criando gráficos das espécies") |> 
+  purrr::set_names(dist_sps_fom$sci_name |> unique())
