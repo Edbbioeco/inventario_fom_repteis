@@ -122,7 +122,8 @@ purrr::map(
     
     ggplot() + 
       geom_sf(data = dist_sps_fom |> 
-                dplyr::filter(sci_name == sps),
+                dplyr::filter(sci_name == sps) |> 
+                sf::st_intersection(fom),
               color = "red", fill = "red") +
       geom_sf(data = fom, color = "black", fill = "transparent") + 
       labs(title = sps)
