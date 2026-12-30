@@ -109,6 +109,16 @@ dist_fom <- distribuicoes |>
 
 dist_fom
 
+## Corrigir sinonímias ----
+
+species_poucos_pontos_sin <- species_poucos_pontos |> 
+  stringr::str_replace_all(c("Leptophis marginatus" = "Leptophis ahaetulla",
+                             "Cercosaura olivacea" = "Cercosaura ocellata",
+                             "Boa atlantica" = "Boa constrictor",
+                             "Micrurus carvalhoi" = "Micrurus lemniscatus"))
+
+species_poucos_pontos_sin |> sort()
+
 ## Filtrar os shapefiles das espécies com poucos pontos ----
 
 dist_sps_fom <- dist_fom |> 
