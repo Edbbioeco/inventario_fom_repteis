@@ -122,7 +122,7 @@ species_poucos_pontos_sin |> sort()
 ## Filtrar os shapefiles das espécies com poucos pontos ----
 
 dist_sps_fom <- dist_fom |> 
-  dplyr::filter(sci_name %in% species_poucos_pontos)
+  dplyr::filter(sci_name %in% species_poucos_pontos_sin)
 
 dist_sps_fom
 
