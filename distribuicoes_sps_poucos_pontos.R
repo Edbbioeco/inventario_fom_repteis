@@ -163,3 +163,7 @@ sps_sem_poligono <- species_poucos_pontos |>
                       negate = TRUE)
 
 sps_sem_poligono
+
+### Exportar como RDS ----
+
+sps_sem_poligono |> readr::write_rds("sps_sem_poligono.rds")
