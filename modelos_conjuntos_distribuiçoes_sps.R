@@ -263,7 +263,6 @@ ndvi <-  CDSE::GetImage(bbox = fom_dis |> sf::st_bbox(),
                         mosaicking_order = "leastCC",
                         resolution = 1000,
                         mask = TRUE,
-                        buffer = 100,
                         client = cliente)
 
 ## Visualizar raster ----
