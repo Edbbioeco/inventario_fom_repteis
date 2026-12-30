@@ -136,3 +136,12 @@ purrr::map(
 
 dist_sps_fom |> 
   sf::st_write("dist_sps_poucos_pontos.gpkg")
+
+## Espécies sem polígonos ----
+
+### Exrair espécies ----
+
+species_poucos_pontos |> 
+  stringr::str_subset(dist_sps_fom$sci_name |>
+                        stringr::str_c(collapse = "|"),
+                      negate = TRUE)
