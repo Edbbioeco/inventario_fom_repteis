@@ -180,7 +180,7 @@ sibbr_sf_fom <- sibbr_sf_fom |>
       c("Philodryas patagoniensis", "Philodryas pseudomamba") ~ "Pseudablabes patagoniensis",
       "Philodryas arnaldoi" ~ "Pseudablabes arnaldoi",
       "Taeniophallus affinis" ~ "Dibernardia affinis",
-      "Taeniophallus bilineatus" ~ "Dibernardia bilineatus",
+      "Taeniophallus bilineatus" ~ "Dibernardia bilineata",
       "Taeniophallus occipitalis" ~ "Adelphostigma occipitalis",
       "Taeniophallus persimilis" ~ "Dibernardia persimilis",
       "Thamnodynastes nattereri" ~ "Dryophylax nattereri",
