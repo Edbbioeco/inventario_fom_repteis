@@ -122,7 +122,12 @@ species_poucos_pontos_sin |> sort()
 ## Filtrar os shapefiles das espécies com poucos pontos ----
 
 dist_sps_fom <- dist_fom |> 
-  dplyr::filter(sci_name %in% species_poucos_pontos_sin)
+  dplyr::filter(sci_name %in% species_poucos_pontos_sin) |> 
+  dplyr::mutate(sci_name = sci_name |> 
+                  stringr::str_replace_all(c("Leptophis ahaetulla" = "Leptophis marginatus",
+                                             "Cercosaura ocellata" = "Cercosaura olivacea",
+                                             "Boa constrictor" = "Boa atlantica",
+                                             "Micrurus lemniscatus" = "Micrurus carvalhoi")))
 
 dist_sps_fom
 
