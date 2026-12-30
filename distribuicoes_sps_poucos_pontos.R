@@ -157,7 +157,9 @@ dist_sps_fom |>
 
 ### Exrair espécies ----
 
-species_poucos_pontos |> 
+sps_sem_poligono <- species_poucos_pontos |> 
   stringr::str_subset(dist_sps_fom$sci_name |>
                         stringr::str_c(collapse = "|"),
                       negate = TRUE)
+
+sps_sem_poligono
