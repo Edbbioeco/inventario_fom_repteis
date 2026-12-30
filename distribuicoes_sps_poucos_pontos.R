@@ -150,7 +150,8 @@ purrr::map(
 ## Exportar shapefile ----
 
 dist_sps_fom |> 
-  sf::st_write("dist_sps_poucos_pontos.gpkg")
+  sf::st_write("dist_sps_poucos_pontos.gpkg",
+               delete_dsn = TRUE)
 
 ## Espécies sem polígonos ----
 
