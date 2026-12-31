@@ -549,7 +549,6 @@ purrr::imap(
 
 lista_preditores <- readxl::read_xlsx("listas_var_sps.xlsx")
 
-
 lista_preditores
 
 lista_preditores |> dplyr::glimpse()
