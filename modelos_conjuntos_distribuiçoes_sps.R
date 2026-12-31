@@ -580,3 +580,14 @@ sdm_data <- purrr::map(
   purrr::set_names(lista_preditores$Species |> unique())
 
 sdm_data
+
+### Salvar ----
+
+purrr::imap(
+  sdm_data,
+  \(modelo, sps){
+    
+    modelo |> readr::write_rds(paste0("sdm_", sps, ".rds"))
+    
+    },
+  .progress = "Salvar os SDMData")
