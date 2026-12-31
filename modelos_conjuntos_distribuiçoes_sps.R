@@ -679,3 +679,21 @@ purrr::imap(
     
     },
   .progress = "Salvando modelos")
+
+### Importar modelos ----
+
+modelos_sdm <- purrr::map(
+  list.files(path = "./modelos_sdm",
+             pattern = "^modelo_sdm_.*\\.sdm$",
+             full.names = TRUE),
+  \(modelo){
+    
+    modelo |> sdm::read.sdm()
+    
+    },
+  .progress = "Imporando modelos") |> 
+  purrr::set_names(list.files(path = "./modelos_sdm",
+                              pattern = "^modelo_sdm_.*\\.sdm$") |> 
+                     stringr::str_remove("modelos_sdm_|.sdm"))
+
+modelos_sdm
