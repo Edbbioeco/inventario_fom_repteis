@@ -583,6 +583,8 @@ sdm_data
 
 ### Salvar ----
 
+dir.create("./sdmdata")
+
 purrr::imap(
   sdm_data,
   \(modelo, sps){
