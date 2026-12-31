@@ -659,7 +659,7 @@ modelos_sdm <- purrr::imap(
       }
     
     },
-  .progress = "Criar os modelos") |> 
+  .progress = "Criando os modelos") |> 
   purrr::set_names(sdm_data |> names())
 
 modelos_sdm
