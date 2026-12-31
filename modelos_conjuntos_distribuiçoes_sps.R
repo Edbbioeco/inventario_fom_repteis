@@ -629,7 +629,10 @@ modelos_sdm <- purrr::imap(
     
     if(prot == "padrão"){
       
-      formula <- paste0(sps, " ~ .") |> 
+      formula <- paste0(sps |> 
+                          stringr::str_to_lower() |> 
+                          stringr::str_replace(" ", "_"), 
+                        " ~ .") |> 
         as.formula()
       
       sdm::sdm(formula,
@@ -643,7 +646,10 @@ modelos_sdm <- purrr::imap(
       
     } else {
       
-      formula <- paste0(sps, " ~ .") |> 
+      formula <- paste0(sps |> 
+                          stringr::str_to_lower() |> 
+                          stringr::str_replace(" ", "_"), 
+                        " ~ .") |> 
         as.formula()
         
       sdm::sdm(formula,
