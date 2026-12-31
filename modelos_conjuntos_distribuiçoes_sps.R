@@ -360,69 +360,69 @@ coords_sf
 
 ## Checar qual distância mínima usar ----
 
-ranges <- purrr::map(
-  coords$Species |> unique(),
-  \(sps){
-    
-    tryCatch({
-      
-      blockCV::cv_spatial_autocor(r = predi |> 
-                                  terra::crop(coords_sf |> 
-                                                dplyr::filter(Species == sps) |> 
-                                                terra::ext()),
-                                num_sample = 1000, plot = TRUE)
-      
-      },
-      error = \(e){
-        
-        NULL
-        
-        })
-    
-    },
-  .progress = TRUE) |> 
-  purrr::set_names(coords$Species |> unique())
-
-ranges
-
-## Extrair distâncias ----
-
-distancias_sps <- purrr::map(
-  ranges,
-  \(alcance){
-    
-    alcance$range
-    
-    },
-  .progress = TRUE) |> 
-  purrr::modify_if(is.null, 
-                   \(x){ 0 })
-
-distancias_sps
-
-## Filtrar pontos ----
-
-coords_filtrado <- purrr::imap_dfr(
-  distancias_sps,
-  \(distancia, sps){
-    
-    pontos <- coords_sf |> 
-      dplyr::filter(Species == sps) |> 
-      dplyr::filter(lengths(sf::st_is_within_distance(geometry, dist = distancia)) == 1) 
-    
-    },
-  .progress = TRUE)
-
-coords_filtrado
-
-## Contagem de registros por espécie ----
-
-coords_filtrado |> 
-  sf::st_drop_geometry() |> 
-  dplyr::summarise(Contagem = dplyr::n(),
-                   .by = Species) |> 
-  dplyr::arrange(Contagem) |> 
-  as.data.frame()
+# ranges <- purrr::map(
+#   coords$Species |> unique(),
+#   \(sps){
+#     
+#     tryCatch({
+#       
+#       blockCV::cv_spatial_autocor(r = predi |> 
+#                                   terra::crop(coords_sf |> 
+#                                                 dplyr::filter(Species == sps) |> 
+#                                                 terra::ext()),
+#                                 num_sample = 1000, plot = TRUE)
+#       
+#       },
+#       error = \(e){
+#         
+#         NULL
+#         
+#         })
+#     
+#     },
+#   .progress = TRUE) |> 
+#   purrr::set_names(coords$Species |> unique())
+# 
+# ranges
+# 
+# ## Extrair distâncias ----
+# 
+# distancias_sps <- purrr::map(
+#   ranges,
+#   \(alcance){
+#     
+#     alcance$range
+#     
+#     },
+#   .progress = TRUE) |> 
+#   purrr::modify_if(is.null, 
+#                    \(x){ 0 })
+# 
+# distancias_sps
+# 
+# ## Filtrar pontos ----
+# 
+# coords_filtrado <- purrr::imap_dfr(
+#   distancias_sps,
+#   \(distancia, sps){
+#     
+#     pontos <- coords_sf |> 
+#       dplyr::filter(Species == sps) |> 
+#       dplyr::filter(lengths(sf::st_is_within_distance(geometry, dist = distancia)) == 1) 
+#     
+#     },
+#   .progress = TRUE)
+# 
+# coords_filtrado
+# 
+# ## Contagem de registros por espécie ----
+# 
+# coords_filtrado |> 
+#   sf::st_drop_geometry() |> 
+#   dplyr::summarise(Contagem = dplyr::n(),
+#                    .by = Species) |> 
+#   dplyr::arrange(Contagem) |> 
+#   as.data.frame()
 
 ## Filtrar para a distância de 1km ----
 
