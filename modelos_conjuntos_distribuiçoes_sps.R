@@ -553,7 +553,7 @@ lista_preditores
 
 lista_preditores |> dplyr::glimpse()
 
-## Criar SDMData ----
+## SDMData ----
 
 sdm_data <- purrr::map(
   lista_preditores$Species |> unique(),
