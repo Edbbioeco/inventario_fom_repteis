@@ -663,3 +663,19 @@ modelos_sdm <- purrr::imap(
   purrr::set_names(sdm_data |> names())
 
 modelos_sdm
+
+### Salvar modelos ----
+
+dir.create("./modelos_sdm")
+
+purrr::imap(
+  modelos_sdm,
+  \(modelo, sps){
+    
+    modelo |> sdm::write.sdm(filename = paste0("./modelos_sdm/modelo_sdm_",
+                                               sps,
+                                               ".sdm"),
+                             overwrite = TRUE)
+    
+    },
+  .progress = "Salvando modelos")
