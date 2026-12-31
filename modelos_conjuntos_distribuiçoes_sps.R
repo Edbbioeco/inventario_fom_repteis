@@ -563,6 +563,9 @@ sdm_data <- purrr::map(
     
     sps_vect <- coords_filtrado_sps |> 
       dplyr::filter(Species == sps) |> 
+      dplyr::mutate(Species = Species |> 
+                      stringr::str_to_lower() |> 
+                      stringr::str_replace(" ", "_")) |> 
       dplyr::select(sp = Species) |> 
       terra::vect()
     
