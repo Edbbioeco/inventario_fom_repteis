@@ -589,7 +589,7 @@ purrr::imap(
   sdm_data,
   \(modelo, sps){
     
-    modelo |> readr::write_rds(paste0("sdm_", sps, ".rds"))
+    modelo |> readr::write_rds(paste0("./sdmdata/sdm_", sps, ".rds"))
     
     },
   .progress = "Salvar os SDMData")
