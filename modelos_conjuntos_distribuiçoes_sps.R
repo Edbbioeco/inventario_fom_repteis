@@ -385,7 +385,7 @@ coords_sf
 # 
 # ranges
 # 
-# ## Extrair distâncias ----
+## Extrair distâncias ----
 # 
 # distancias_sps <- purrr::map(
 #   ranges,
@@ -400,7 +400,7 @@ coords_sf
 # 
 # distancias_sps
 # 
-# ## Filtrar pontos ----
+## Filtrar pontos ----
 # 
 # coords_filtrado <- purrr::imap_dfr(
 #   distancias_sps,
@@ -415,7 +415,7 @@ coords_sf
 # 
 # coords_filtrado
 # 
-# ## Contagem de registros por espécie ----
+## Contagem de registros por espécie ----
 # 
 # coords_filtrado |> 
 #   sf::st_drop_geometry() |> 
