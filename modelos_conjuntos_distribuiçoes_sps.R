@@ -552,3 +552,29 @@ lista_preditores <- readxl::read_xlsx("listas_var_sps.xlsx")
 lista_preditores
 
 lista_preditores |> dplyr::glimpse()
+
+## Criar SDMData ----
+
+sdm_data <- purrr::map(
+  lista_preditores$Species |> unique(),
+  \(sps){
+    
+    sps_vect <- coords_filtrado_sps |> 
+      dplyr::filter(Species == sps) |> 
+      dplyr::select(sp = Species) |> 
+      terra::vect()
+    
+    pred <- lista_preditores |> 
+      dplyr::filter(Species == sps) |> 
+      dplyr::pull(Var)
+    
+    sdm::sdmData(sp ~ .,
+                 train = sps_vect,
+                 predictors = predi[[pred]],
+                 bg = list(method = "gRandom", n = 1000))
+    
+    },
+  .progress = "Criando os SDMData") |> 
+  purrr::set_names(lista_preditores$Species |> unique())
+
+sdm_data
