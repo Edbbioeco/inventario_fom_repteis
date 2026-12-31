@@ -591,3 +591,18 @@ purrr::imap(
     
     },
   .progress = "Salvar os SDMData")
+
+### Importar ----
+
+sdm_data <- purrr::map(
+  list.files(pattern = "^sdm_.*\\.rds$"),
+  \(modelo){
+    
+    modelo |> readr::read_rds()
+    
+    },
+  .progress = "Importar .rds dos SDMData") |> 
+  purrr::set_names(list.files(pattern = "^sdm_.*\\.rds$") |> 
+                     stringr::str_remove_all("sdm_|.rds"))
+
+sdm_data
