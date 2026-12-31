@@ -526,23 +526,23 @@ graficos_mnulticolinearidade <- purrr::map(
 graficos_mnulticolinearidade
 
 ### Exportar os gráficos ----
-
-dir.create("./graficos_multi", recursive = TRUE)
-
-purrr::imap(
-  graficos_mnulticolinearidade,
-  \(grafico, sps){
-    
-    ggsave(plot = grafico,
-           filename = paste0("./graficos_multi/", 
-                             sps,
-                             ".png"),
-           height = 12,
-           width = 16)
-    
-    },
-  .progress = TRUE)
-
+# 
+# dir.create("./graficos_multi", recursive = TRUE)
+# 
+# purrr::imap(
+#   graficos_mnulticolinearidade,
+#   \(grafico, sps){
+#     
+#     ggsave(plot = grafico,
+#            filename = paste0("./graficos_multi/", 
+#                              sps,
+#                              ".png"),
+#            height = 12,
+#            width = 16)
+#     
+#     },
+#   .progress = TRUE)
+# 
 # Modelagem ----
 
 ## Lista de preditores ----
