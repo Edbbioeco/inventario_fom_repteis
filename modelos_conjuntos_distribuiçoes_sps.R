@@ -611,3 +611,46 @@ sdm_data <- purrr::map(
                      stringr::str_remove_all("sdm_|.rds"))
 
 sdm_data
+
+## Modelos SDM ----
+
+### Criar modelos ----
+
+modelos_sdm <- purrr::imap(
+  sdm_data,
+  \(modelo, sps){
+    
+    prot <- protocolo |> 
+      dplyr::filter(Species == sps) |> 
+      dplyr::pull(protocolo)
+    
+    if(prot == "padrão"){
+      
+      formula <- paste0(sps, " ~ .") |> 
+        as.formula()
+      
+      sdm::sdm(formula,
+               data = modelo,
+               methods = c("bioclim",
+                           "glm",
+                           "maxent"),
+               replication = "sub",
+               test.percent = 25,
+               n = 5)
+      
+    } else {
+      
+      formula <- paste0(sps, " ~ .") |> 
+        as.formula()
+        
+      sdm::sdm(formula,
+               data = modelo,
+               methods = "maxent")
+      
+      }
+    
+    },
+  .progress = "Criar os modelos") |> 
+  purrr::set_names(sdm_data |> names())
+
+modelos_sdm
